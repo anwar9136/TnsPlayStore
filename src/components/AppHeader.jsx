@@ -1,12 +1,50 @@
 import React from 'react';
 
-const AppHeader = () => {
+const AppHeader = ({ installState, progress }) => {
+    const isInstalling = installState === 'downloading' || installState === 'pending';
+    const isPending = installState === 'pending';
+
+    // Calculate stroke offset for progress (radius ~44 -> circ ~276)
+    // Larger desktop radius ~68 -> circ ~427
+    // We will use a relative SVG system to keep it simpler or just set fixed sizes that match the container.
+    // Let's use absolute positioning with a standard viewBox.
+
+    // Mobile: w-24 (96px) -> radius 48. Desktop: w-36 (144px) -> radius 72.
+    // We want the ring to be slightly larger than the icon.
+
     return (
         <div className="flex flex-col md:flex-row gap-6 md:gap-12 mt-4 md:mt-8 mb-6">
             {/* App Icon PlaceHolder - Desktop: Left, Mobile: Top often, but taking cue from simple layout */}
-            <div className="flex-shrink-0 mx-auto md:mx-0">
-                <div className="w-24 h-24 md:w-36 md:h-36 rounded-2xl shadow-sm flex items-center justify-center overflow-hidden">
-                    <img src="/newlogonobg.png" alt="TradeNStocko Logo" className="w-full h-full object-cover" />
+            <div className="flex-shrink-0 mx-auto md:mx-0 relative">
+                {/* Progress Ring Overlay */}
+                {isInstalling && (
+                    <div className="absolute -inset-1 z-0">
+                        <svg className="w-full h-full -rotate-90 text-[#01875f]" viewBox="0 0 100 100">
+                            {/* Background Ring */}
+                            <circle cx="50" cy="50" r="49" fill="none" stroke="#e5e7eb" strokeWidth="3" />
+                            {/* Progress Ring */}
+                            {isPending ? (
+                                <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeWidth="3"
+                                    strokeDasharray="30 270" strokeLinecap="round"
+                                    className="animate-spin origin-center"
+                                />
+                            ) : (
+                                <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeWidth="3"
+                                    strokeDasharray="307.8"
+                                    strokeDashoffset={307.8 - (307.8 * progress) / 100}
+                                    strokeLinecap="round"
+                                    className="transition-all duration-200 ease-linear"
+                                />
+                            )}
+                        </svg>
+                    </div>
+                )}
+
+                <div className={`
+                    w-24 h-24 md:w-36 md:h-36 shadow-sm flex items-center justify-center overflow-hidden relative z-10 transition-all duration-300
+                    ${isInstalling ? 'rounded-full p-1' : 'rounded-2xl'}
+                `}>
+                    <img src="/newlogonobg.png" alt="TradeNStocko Logo" className={`w-full h-full object-cover transition-all duration-300 ${isInstalling ? 'rounded-full' : ''}`} />
                 </div>
             </div>
 

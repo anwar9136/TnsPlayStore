@@ -16,19 +16,17 @@ const RatingsReviews = () => {
 
             {/* Rating Breakdown */}
             <div className="flex items-start gap-8 mb-8">
-                <div className="flex flex-col">
-                    <span className="text-6xl font-medium text-gray-900">4.2</span>
-                    <div className="flex text-emerald-700 my-1 text-xs">
-                        {'★★★★☆'}
-                        {/* Using text stars for simplicity or SVGs */}
-                        <div className="flex">
+                <div className="flex flex-col items-center">
+                    <span className="text-[90px] leading-none font-normal text-gray-900 tracking-tighter">4.2</span>
+                    <div className="flex items-center gap-1 mt-2">
+                        <div className="flex text-[#01875f] text-sm gap-0.5">
                             {[1, 2, 3, 4].map(i => (
-                                <svg key={i} className="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
                             ))}
-                            <svg className="w-3 h-3 fill-current opacity-30" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                            <svg className="w-4 h-4 fill-current opacity-30" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
                         </div>
                     </div>
-                    <span className="text-xs text-gray-500 mt-1">24.2M reviews</span>
+                    <span className="text-xs text-gray-500 mt-2">24.2M reviews</span>
                 </div>
 
                 <div className="flex-1 max-w-xs space-y-1 pt-2">
