@@ -10,6 +10,8 @@ import WhatsNew from './components/WhatsNew';
 import AppSupport from './components/AppSupport';
 import SimilarApps from './components/SimilarApps';
 import Footer from './components/Footer';
+import InstallPopup from './components/InstallPopup';
+import InstallInstructions from './components/InstallInstructions';
 
 function App() {
   const [installState, setInstallState] = React.useState('idle'); // idle, pending, downloading, installed
@@ -60,6 +62,15 @@ function App() {
 
       <main className="max-w-[1100px] mx-auto px-4 md:px-8 pt-4 pb-12">
         <AppHeader installState={installState} progress={progress} />
+        <InstallPopup
+          isOpen={installState === 'downloading' || installState === 'pending'}
+          progress={progress}
+          onClose={handleCancelClick}
+        />
+        <InstallInstructions
+          isOpen={installState === 'installed'}
+          onClose={() => setInstallState('idle')}
+        />
         <ActionSection
           installState={installState}
           progress={progress}

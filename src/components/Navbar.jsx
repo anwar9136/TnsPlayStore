@@ -11,7 +11,7 @@ const Navbar = () => {
                         alt="Google Play Logo"
                         className="w-6 h-6"
                     />
-                    <span className="text-xl font-medium tracking-tight text-gray-600">Store Play</span>
+                    <span className="text-xl font-medium tracking-tight text-gray-600">Play Store</span>
                 </a>
 
                 {/* Search Bar - Hidden on small mobile, visible on desktop usually, but for this clone we'll make it responsive */}
