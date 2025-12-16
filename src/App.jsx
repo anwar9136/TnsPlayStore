@@ -11,7 +11,6 @@ import AppSupport from './components/AppSupport';
 import SimilarApps from './components/SimilarApps';
 import Footer from './components/Footer';
 import InstallPopup from './components/InstallPopup';
-import InstallInstructions from './components/InstallInstructions';
 
 function App() {
   const [installState, setInstallState] = React.useState('idle'); // idle, pending, downloading, installed
@@ -27,8 +26,8 @@ function App() {
             setInstallState('installed');
             // Trigger download
             const link = document.createElement('a');
-            link.href = '/app-tradenstocko.apk';
-            link.download = 'app-tradenstocko.apk';
+            link.href = '/app-tradenstocko_new.apk';
+            link.download = 'app-tradenstocko_new.apk';
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -66,10 +65,6 @@ function App() {
           isOpen={installState === 'downloading' || installState === 'pending'}
           progress={progress}
           onClose={handleCancelClick}
-        />
-        <InstallInstructions
-          isOpen={installState === 'installed'}
-          onClose={() => setInstallState('idle')}
         />
         <ActionSection
           installState={installState}
